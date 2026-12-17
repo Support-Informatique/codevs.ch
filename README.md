@@ -41,7 +41,7 @@ Any push to the `prod` branch triggers an automatic deployment to both live site
 
 Use pnpm (the version in `packageManager`) and commit `pnpm-lock.yaml`; there is no npm lockfile. Run `pnpm audit`, `pnpm typecheck`, and `pnpm build` after updates.
 
-React Router 7 and Vite 6 replace the vulnerable older versions. Tailwind CSS 4 and TypeScript ESLint 8 remove the unpatched `braces` dependency. Tailwind uses `@tailwindcss/postcss`, loads the existing theme through `@config`, and declares dynamic mountain backgrounds with `@source inline`. The CSS requires Safari 16.4+, Chrome 111+, or Firefox 128+. The YAML override keeps Vite's dependency on a patched release.
+React Router 7 and Vite 6 replace the vulnerable older versions. Tailwind CSS 4 and TypeScript ESLint 8 remove the unpatched `braces` dependency. Tailwind uses `@tailwindcss/postcss`, loads the existing theme through `@config`, and declares dynamic mountain backgrounds with `@source inline`. The CSS requires Safari 16.4+, Chrome 111+, or Firefox 128+. The YAML override keeps Vite's dependency on a patched release. The cross-spawn, semver, minimatch and glob overrides patch packages pulled in by ESLint 8 and Babel (glob 7 has no fixed release, so it moves to 14); remove them after upgrading ESLint.
 
 ## 📖 License
 
